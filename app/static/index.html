@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slack Archiver — Control Panel &amp; Explorer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">#</div>
+        <div>
+          <h1>Slack Archiver</h1>
+          <p class="subtitle">Asynchronous Data Persistence Engine</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="workerBadge" class="status-pill">Checking...</span>
+        <a href="/docs" target="_blank" class="btn btn-ghost">API Docs</a>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Workspaces</span>
+        <strong id="statWorkspaces" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Tracked Channels</span>
+        <strong id="statChannels" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Archived Messages</span>
+        <strong id="statMessages" class="stat-value">0</strong>
+      </div>
+      <div class="stat-card stat-actions">
+        <span class="stat-label">Quick Actions</span>
+        <div class="btn-row">
+          <button id="btnSeedDemo" class="btn btn-secondary" type="button">Load Demo Data</button>
+          <button id="btnRefresh" class="btn btn-ghost" type="button">Refresh</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel owner-bar">
+      <div class="panel-header">
+        <h2>Workspace Owner Controls</h2>
+        <span id="ownerStatus" class="muted">Enter OAuth Bearer token for owner actions</span>
+      </div>
+      <div class="owner-controls">
+        <input
+          id="ownerTokenInput"
+          type="password"
+          placeholder="Slack OAuth Bearer token (xoxp-... / xoxb-...)"
+          autocomplete="off"
+        />
+        <button id="btnVerifyOwner" class="btn btn-secondary" type="button">Verify Owner</button>
+        <button id="btnSyncNow" class="btn btn-primary" type="button">Sync Now</button>
+        <button id="btnExportJson" class="btn btn-ghost" type="button">Export JSON</button>
+        <button id="btnExportCsv" class="btn btn-ghost" type="button">Export CSV</button>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <section class="panel channels-panel">
+        <div class="panel-header">
+          <h2>Channels &amp; Checkpoints</h2>
+          <span class="muted" id="channelCountLabel">0 channels</span>
+        </div>
+        <div id="channelsList" class="channels-list">
+          <p class="empty-state">No channels discovered yet. Load demo data or connect Slack.</p>
+        </div>
+      </section>
+
+      <section class="panel explorer-panel">
+        <div class="panel-header">
+          <h2>Message Explorer</h2>
+          <span class="muted" id="messageCountLabel">0 results</span>
+        </div>
+
+        <form id="searchForm" class="search-bar">
+          <input id="filterQuery" type="text" placeholder="Search message text..." />
+          <select id="filterChannel">
+            <option value="">All channels</option>
+          </select>
+          <input id="filterStart" type="text" placeholder="Start (epoch or ISO)" />
+          <input id="filterEnd" type="text" placeholder="End (epoch or ISO)" />
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+
+        <div id="messagesList" class="messages-list">
+          <p class="empty-state">No archived messages match your filter.</p>
+        </div>
+
+        <div class="pagination">
+          <button id="btnPrevPage" class="btn btn-ghost" type="button" disabled>Previous</button>
+          <span id="pageIndicator" class="muted">Page 1</span>
+          <button id="btnNextPage" class="btn btn-ghost" type="button" disabled>Next</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
